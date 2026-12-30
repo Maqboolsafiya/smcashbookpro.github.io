@@ -1,64 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maqbool Safiya | Official Website</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #222;
-            text-align: center;
-        }
-        header {
-            background: #172554;
-            color: white;
-            padding: 65px 20px;
-        }
-        header h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
-        main {
-            max-width: 750px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px #0000000d;
-        }
-        footer {
-            padding: 25px;
-            color: #666;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CashBook Pro — Offline-First Personal & Business Bookkeeping</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #ffffff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 2.2rem;
+    }
+    header p {
+      margin: 0 auto 24px;
+      max-width: 640px;
+      font-size: 1.1rem;
+      color: #e2e8f0;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #1d4ed8;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: #eff6ff; }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .feature {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 1.05rem; color: #0f172a; }
+    .feature p { margin: 0; font-size: 0.95rem; color: #475569; }
+    a { color: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
 <header>
-    <h1>Welcome!</h1>
-    <p>Official Website of Maqbool Safiya</p>
+  <h1>CashBook Pro</h1>
+  <p>An offline-first Android bookkeeping app for tracking daily income, expenses, transfers, and reminders — with optional encrypted backup to your own Google Drive.</p>
+  <a class="btn" href="https://smcashbookpro.github.io/cashbook-pro-privacy-policy.html">View Privacy Policy</a>
 </header>
 
 <main>
-    <div class="card">
-        <h2>About Me</h2>
-        <p>Welcome to my official website.</p>
-        <p>Explore my projects, applications and work here.</p>
+  <section class="card">
+    <h2>Purpose of CashBook Pro</h2>
+    <p>
+      <strong>CashBook Pro</strong> (Android package: <code>sm.cashbook.pro</code>) is a personal and small-business cash management application developed by <strong>Maqbool Safiya</strong>. It lets you record and organize cash flow directly on your Android device without requiring an account or internet connection.
+    </p>
+    <div class="grid">
+      <div class="feature">
+        <h3>Multiple Cashbooks</h3>
+        <p>Create separate books for personal, household, or business accounts with opening balances and internal transfers.</p>
+      </div>
+      <div class="feature">
+        <h3>Categories & Payment Methods</h3>
+        <p>Organize income and expense transactions by custom categories and payment methods (cash, bank, UPI, etc.).</p>
+      </div>
+      <div class="feature">
+        <h3>Smart Reminders & Biometric Lock</h3>
+        <p>Schedule exact-time transaction reminders and protect your local records with your device's biometric lock.</p>
+      </div>
+      <div class="feature">
+        <h3>Encrypted Google Drive Backup</h3>
+        <p>Optionally sign in with Google to save and restore AES-256-GCM encrypted backup files inside your private Google Drive App Data folder.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="card">
+    <h2>How Google Sign-In & Google Drive Are Used</h2>
+    <p>
+      CashBook Pro works offline by default. Connecting a Google account is optional and is used only when you choose to back up or restore your data via Google Drive:
+    </p>
+    <ul>
+      <li><strong>Email scope (<code>email</code>):</strong> Identifies which Google account is connected in the app's backup settings.</li>
+      <li><strong>Google Drive App Data scope (<code>drive.appdata</code>):</strong> Reads, creates, and deletes CashBook Pro backup files inside your hidden, app-specific Google Drive <code>appDataFolder</code>. The app cannot see or modify your other Google Drive files.</li>
+    </ul>
+    <p>
+      CashBook Pro does not operate its own backend server and does not store your financial records on developer-controlled servers.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Legal & Contact</h2>
+    <p>
+      <strong>Privacy Policy:</strong>
+      <a href="https://smcashbookpro.github.io/cashbook-pro-privacy-policy.html">https://smcashbookpro.github.io/cashbook-pro-privacy-policy.html</a>
+    </p>
+    <p>
+      <strong>Developer:</strong> Maqbool Safiya<br>
+      <strong>Location:</strong> Jamnagar, Gujarat, India<br>
+      <strong>Support Email:</strong> <a href="mailto:smsipiya@gmail.com">smsipiya@gmail.com</a>
+    </p>
+  </section>
 </main>
 
 <footer>
-    © 2026 Maqbool Safiya. All Rights Reserved.
+  © 2026 Maqbool Safiya · CashBook Pro · <a href="https://smcashbookpro.github.io/cashbook-pro-privacy-policy.html">Privacy Policy</a>
 </footer>
 
 </body>
