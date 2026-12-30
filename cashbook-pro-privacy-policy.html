@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CashBook Pro</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; color: #cbd5e1; }
+    main {
+      max-width: 860px;
+      margin: 36px auto;
+      padding: 32px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.3rem;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a { color: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Privacy Policy — CashBook Pro</h1>
+  <p>Effective Date: December 30, 2026 · Package ID: <code>sm.cashbook.pro</code></p>
+</header>
+
+<main>
+  <p>
+    This Privacy Policy explains how <strong>CashBook Pro</strong>, developed and maintained by <strong>Maqbool Safiya</strong>, handles your information when you use the Android application. CashBook Pro is an offline-first bookkeeping app: your financial records remain on your device unless you explicitly choose to back them up to your own Google Drive account.
+  </p>
+
+  <h2>1. Information Stored Locally on Your Device</h2>
+  <p>By default, all data you enter in CashBook Pro is stored locally on your Android device (using a local SQLite/Room database and preferences). This includes:</p>
+  <ul>
+    <li>Cashbooks (names, descriptions, opening balances, currency, and timestamps)</li>
+    <li>Transactions (income/expense type, amounts, timestamps, item names, descriptions, notes, and transfer group IDs)</li>
+    <li>Categories and payment methods</li>
+    <li>Transaction reminders (titles, notes, amounts, due dates, and completion status)</li>
+    <li>App preferences (such as theme mode, auto-backup frequency, and the email address of your connected Google account if enabled)</li>
+  </ul>
+  <p>Android system auto-backup is disabled (<code>android:allowBackup="false"</code>) to give you explicit control over your backups.</p>
+
+  <h2>2. Optional Google Sign-In &amp; Google Drive Backup</h2>
+  <p>Connecting a Google account is optional. If you enable Google Drive backup, CashBook Pro requests only the following OAuth scopes through Google Identity Services:</p>
+  <ul>
+    <li><strong><code>email</code>:</strong> Used solely to display which Google account is currently linked for backups inside the app.</li>
+    <li><strong><code>https://www.googleapis.com/auth/drive.appdata</code>:</strong> Used solely to create, list, download, and delete CashBook Pro backup files in your private Google Drive <code>appDataFolder</code>. The app cannot read, modify, or delete any other files in your Google Drive.</li>
+  </ul>
+
+  <h2>3. What Is Included in a Google Drive Backup &amp; Encryption</h2>
+  <p>When you run a manual backup or enable scheduled automatic backups (powered by Android WorkManager), CashBook Pro uploads a backup file directly from your device to your own Google Drive <code>appDataFolder</code>. Each backup contains:</p>
+  <ul>
+    <li>Cashbooks, categories, payment methods, transactions, reminders, and basic app settings (theme mode and auto-backup frequency)</li>
+    <li>A SHA-256 checksum (<code>payloadSha256</code>) used to verify file integrity before restoring</li>
+  </ul>
+  <p>
+    <strong>Encryption:</strong> Before leaving your device, backup payloads are encrypted using <strong>AES-256-GCM</strong> with a key derived from your backup passphrase via <strong>PBKDF2WithHmacSHA256</strong> (100,000 iterations, unique random salt, and 12-byte IV per backup). Your passphrase is never sent to any server, and receipt image file paths are excluded from backups.
+  </p>
+
+  <h2>4. Data Sharing &amp; Third-Party Servers</h2>
+  <ul>
+    <li>CashBook Pro <strong>does not</strong> operate a developer-owned server or cloud database for your financial records.</li>
+    <li>CashBook Pro <strong>does not</strong> sell, rent, or trade your personal or financial data to third parties.</li>
+    <li>When you use optional Google Drive backup, data is transmitted directly between your device and Google APIs (<code>https://www.googleapis.com/</code>) under your own Google account.</li>
+  </ul>
+
+  <h2>5. Google API Limited Use Compliance</h2>
+  <p>
+    CashBook Pro's use and transfer of information received from Google APIs will adhere to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+    including the Limited Use requirements.
+  </p>
+
+  <h2>6. Android Permissions Used</h2>
+  <ul>
+    <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code> — Used only for optional Google Drive backup and restore.</li>
+    <li><code>USE_BIOMETRIC</code> — Used only for the optional local biometric app lock.</li>
+    <li><code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code> — Used only to deliver and reschedule your optional transaction reminders after device restarts.</li>
+  </ul>
+
+  <h2>7. Data Retention &amp; Deletion</h2>
+  <p>You have full control over your data:</p>
+  <ul>
+    <li><strong>Local data:</strong> Delete individual cashbooks/transactions inside the app, clear app storage in Android Settings, or uninstall CashBook Pro.</li>
+    <li><strong>Google Drive backups:</strong> Disconnect your Google account in the app, delete individual backups through the app's backup screen, or remove CashBook Pro's access and hidden app data from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.</li>
+  </ul>
+
+  <h2>8. Children's Privacy</h2>
+  <p>CashBook Pro is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+
+  <h2>9. Changes to This Policy</h2>
+  <p>If CashBook Pro's data handling changes, this page will be updated with a new effective date.</p>
+
+  <h2>10. Contact</h2>
+  <p>
+    If you have any questions about this Privacy Policy or your data, contact the developer:<br>
+    <strong>Developer:</strong> Maqbool Safiya<br>
+    <strong>Location:</strong> Jamnagar, Gujarat, India<br>
+    <strong>Email:</strong> <a href="mailto:smsipiya@gmail.com">smsipiya@gmail.com</a>
+  </p>
+
+  <p><a href="https://smcashbookpro.github.io/">← Back to CashBook Pro Homepage</a></p>
+</main>
+
+<footer>
+  © 2026 Maqbool Safiya · CashBook Pro
+</footer>
+
+</body>
+</html>
